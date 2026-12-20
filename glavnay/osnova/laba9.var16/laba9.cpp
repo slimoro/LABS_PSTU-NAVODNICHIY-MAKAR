@@ -5,7 +5,12 @@
 #include <string>
 using namespace std;
  
+#include <windows.h>
+
 void create() {
+    SetConsoleCP(CP_UTF8);       // Устанавливаем кодировку ввода
+    SetConsoleOutputCP(CP_UTF8); // Устанавливаем кодировку вывода
+    setlocale(LC_ALL, "Russian"); // Эта строка теперь не обязательна, но можно оставить
     ofstream f("F1.txt");
     f << "Алексей сел в автобус" << endl;
     f << "Антон купил свежий ананас" << endl;
