@@ -3,7 +3,7 @@
 #include <windows.h>
 using namespace std;
 
-
+//структура узла двусвязного списка
 struct Node {
     char *key;
     Node *next;
@@ -20,7 +20,7 @@ Node* makeNode(const char* s) {
     return p;
 }
 
-
+//добавление элемента в  конец
 void addToEnd(Node*& head, const char* s) {
     Node* p = makeNode(s);
     if (head == NULL) {
@@ -33,7 +33,7 @@ void addToEnd(Node*& head, const char* s) {
     }
 }
 
-
+//печать списка
 void printList(Node* head) {
     if (head == NULL) { cout << "Список пустой" << endl; return; }
     cout << "Список: ";
@@ -42,7 +42,7 @@ void printList(Node* head) {
     cout << endl;
 }
 
-
+//удаление элемента с заданым ключом
 Node* deleteByKey(Node* head, const char* key) {
     Node* p = head;
 

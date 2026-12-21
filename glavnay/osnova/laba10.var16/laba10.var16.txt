@@ -1,0 +1,80 @@
+#include <iostream>
+#include <cstring>
+#include <clocale>
+using namespace std;
+
+const int MAX_LEN = 256;  
+
+char** createArray(int n) {
+    char** arr = new char*[n];
+    char buf[MAX_LEN];
+    for (int i = 0; i < n; i++) {
+        cout << "Строка " << i + 1 << ": ";
+        cin.getline(buf, MAX_LEN);
+        arr[i] = new char[strlen(buf) + 1];
+        strcpy(arr[i], buf);
+    }
+    return arr;
+}
+
+void printArray(char** arr, int n) {
+    if (n == 0) {
+        cout << "Массив пуст\n";
+        return;
+    }
+    for (int i = 0; i < n; i++)
+        cout << i + 1 << ") \"" << arr[i] << "\" (длина " << strlen(arr[i]) << ")\n";
+}
+
+int findShortest(char** arr, int n) {
+    int minIdx = 0;
+    for (int i = 1; i < n; i++)
+        if (strlen(arr[i]) < strlen(arr[minIdx])) minIdx = i;
+    return minIdx;
+}
+char** removeShortest(char** arr, int n, int& newN) {
+    int minIdx = findShortest(arr, n);
+    cout << "Самая короткая строка: \"" << arr[minIdx]
+         << "\" (номер " << minIdx + 1 << ")\n";
+    newN = n - 1;
+    char** res = new char*[newN];
+    int j = 0;
+    for (int i = 0; i < n; i++) {
+        if (i == minIdx) continue;
+        res[j] = new char[strlen(arr[i]) + 1];
+        strcpy(res[j], arr[i]);
+        j++;
+    }
+    return res;
+}
+
+void deleteArray(char** arr, int n) {
+    for (int i = 0; i < n; i++) delete[] arr[i];
+    delete[] arr;
+}
+
+int main() {
+    setlocale(LC_ALL, "Russian");
+    int n;
+    cout << "Введите количество строк: ";
+    cin >> n;
+    if (!cin || n <= 0) {
+        cout << "Размер массива должен быть положительным числом!\n";
+        return 1;
+    }
+    cin.ignore(MAX_LEN, '\n');   
+
+    char** arr = createArray(n);
+    cout << "\nИсходный массив:\n";
+    printArray(arr, n);
+
+    int newN = 0;
+    char** res = removeShortest(arr, n, newN);
+    cout << "\nМассив-результат:\n";
+    printArray(res, newN);
+
+    deleteArray(arr, n);
+    deleteArray(res, newN);
+    cout << "\nДинамические массивы удалены.\n";
+    return 0;
+}

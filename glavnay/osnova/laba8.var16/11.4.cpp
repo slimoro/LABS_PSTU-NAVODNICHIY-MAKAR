@@ -3,7 +3,7 @@
 #include <windows.h>
 using namespace std;
 
-
+//структура узла двусвязного списка
 struct Node {
     char *key;
     Node *next;

@@ -4,14 +4,14 @@
 #include <cstring>
 using namespace std;
 
-
+//структура узла двусвязного списка
 struct Node {
     char *key;
     Node *next;
     Node *prev;
 };
 
-
+//функция создания узла
 Node* makeNode(const char* s) {
     Node* p = new Node;
     p->key = new char[strlen(s) + 1];
@@ -20,8 +20,8 @@ Node* makeNode(const char* s) {
     p->prev = NULL;
     return p;
 }
-
-
+ 
+//добавление к элементов в конец списка
 Node* addToEnd(Node* head, int K) {
     for (int i = 0; i < K; i++) {
         char buf[100];
@@ -42,7 +42,7 @@ Node* addToEnd(Node* head, int K) {
     return head;
 }
 
-
+//функция печати всего списка
 void printList(Node* head) {
     if (head == NULL) {
         cout << "Список пустой" << endl;
@@ -54,7 +54,7 @@ void printList(Node* head) {
     cout << endl;
 }
 
-
+//запись списка файла
 void saveToFile(Node* head, const char* filename) {
     ofstream f(filename);
     if (!f.is_open()) {
@@ -86,8 +86,6 @@ Node* loadFromFile(const char* filename) {
         cout << "Ошибка открытия файла для чтения" << endl;
         return NULL;
     }
-
-
     Node* head = NULL;
     Node* tail = NULL;
     char buf[100];
