@@ -15,7 +15,6 @@ struct Node {
 struct List {
     Node* head;
     List() { head = nullptr; }
-
     void pushBack(string key);
     void pushFront(string key);
     void insertBefore(string target, string key);
@@ -690,4 +689,3 @@ int main() {
     cout << "\nПрограмма завершена.\n";
     return 0;
 }
-
